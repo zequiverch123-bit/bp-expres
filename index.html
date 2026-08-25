@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BP EXPRESS | Entregas Inteligentes</title>
+    <title>BP Moto Express | Entregas Inteligentes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
@@ -13,15 +13,16 @@
                 extend: {
                     colors: {
                         bp: {
-                            dark: '#0A1F44',
-                            medium: '#1E40AF',
-                            gold: '#F59E0B',
-                            light: '#EFF6FF',
-                            gray: '#64748B'
+                            dark: '#121A48',
+                            primary: '#1E2A78',
+                            gold: '#F2C94C',
+                            light: '#E8EBF8',
+                            gray: '#94A3B8'
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif']
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
                     }
                 }
             }
@@ -30,668 +31,740 @@
     <style type="text/tailwindcss">
         @layer utilities {
             .content-auto { content-visibility: auto; }
-            .shadow-soft { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
-            .btn-hover { transition: all 0.3s ease; }
-            .btn-hover:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(245, 158, 11, 0.3); }
-            .card-hover { transition: all 0.3s ease; }
-            .card-hover:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(10, 31, 68, 0.12); }
+            .gradient-bp { background: linear-gradient(135deg, #121A48 0%, #1E2A78 100%); }
+            .btn { @apply px-6 py-3 rounded-lg font-bold transition-all duration-300; }
+            .btn-primary { @apply bg-bp-gold text-bp-dark hover:shadow-gold hover:scale-105; }
+            .btn-outline { @apply border-2 border-bp-gold text-bp-gold hover:bg-bp-gold hover:text-bp-dark; }
         }
     </style>
 </head>
 <body class="font-sans bg-gray-50 text-bp-dark min-h-screen">
 
-    <!-- ========== LANDING PAGE ========== -->
+    <!-- PÁGINA INICIAL -->
     <div id="landing-page" class="block">
-        <nav class="bg-white shadow-md fixed w-full z-50">
+        <nav class="gradient-bp text-white shadow-lg fixed w-full z-50">
             <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-                <a href="#" class="flex items-center gap-2">
-                    <i class="fa-solid fa-truck-fast text-bp-gold text-3xl"></i>
-                    <span class="text-2xl font-bold text-bp-dark">BP <span class="text-bp-gold">EXPRESS</span></span>
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-bp-gold flex items-center justify-center">
+                        <span class="text-bp-dark font-black text-xl">BP</span>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold font-display">BP Moto Express</span>
+                        <p class="text-sm text-bp-gold">Entregas Rápidas e Seguras</p>
+                    </div>
                 </a>
                 <div class="hidden md:flex items-center gap-8">
-                    <a href="#sobre" class="hover:text-bp-medium transition">Sobre</a>
-                    <a href="#recursos" class="hover:text-bp-medium transition">Recursos</a>
-                    <button onclick="mostrarLogin()" class="px-5 py-2 border border-bp-medium text-bp-medium rounded-lg hover:bg-bp-light transition">Entrar</button>
-                    <button onclick="mostrarCadastro()" class="px-5 py-2 bg-bp-gold text-white rounded-lg font-semibold btn-hover">Começar Agora</button>
+                    <a href="#sobre" class="hover:text-bp-gold transition-colors">Sobre</a>
+                    <a href="#recursos" class="hover:text-bp-gold transition-colors">Recursos</a>
+                    <button onclick="abrirLogin()" class="btn btn-outline px-4 py-2">Entrar</button>
+                    <button onclick="abrirCadastro()" class="btn btn-primary px-4 py-2">Começar Agora</button>
                 </div>
                 <button class="md:hidden text-2xl" onclick="alternarMenuMobile()">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
-            <div id="menu-mobile" class="hidden md:hidden bg-white absolute w-full shadow-lg">
+            <div id="menu-mobile" class="hidden md:hidden bg-bp-dark/95 backdrop-blur">
                 <div class="container mx-auto px-4 py-4 flex flex-col gap-4">
-                    <a href="#sobre" class="hover:text-bp-medium">Sobre</a>
-                    <a href="#recursos" class="hover:text-bp-medium">Recursos</a>
-                    <button onclick="mostrarLogin()" class="px-5 py-2 border border-bp-medium text-bp-medium rounded-lg">Entrar</button>
-                    <button onclick="mostrarCadastro()" class="px-5 py-2 bg-bp-gold text-white rounded-lg font-semibold">Começar Agora</button>
+                    <a href="#sobre" class="hover:text-bp-gold py-2">Sobre</a>
+                    <a href="#recursos" class="hover:text-bp-gold py-2">Recursos</a>
+                    <button onclick="abrirLogin()" class="btn btn-outline">Entrar</button>
+                    <button onclick="abrirCadastro()" class="btn btn-primary">Começar Agora</button>
                 </div>
             </div>
         </nav>
 
-        <section class="pt-32 pb-20 px-4 bg-gradient-to-br from-bp-dark via-bp-medium to-bp-dark text-white">
-            <div class="container mx-auto flex flex-col md:flex-row items-center gap-12">
-                <div class="md:w-1/2 space-y-8">
-                    <h1 class="text-4xl md:text-5xl font-bold leading-tight">
-                        Entregas mais inteligentes.<br>
-                        Rotas mais <span class="text-bp-gold">eficientes.</span>
+        <section class="gradient-bp pt-32 pb-24 px-4 min-h-screen flex items-center">
+            <div class="container mx-auto flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 space-y-8 text-center md:text-left">
+                    <h1 class="text-4xl md:text-5xl font-bold font-display leading-tight">
+                        Entregas com <span class="text-bp-gold">Agilidade</span> e <span class="text-bp-gold">Confiança</span> Total
                     </h1>
                     <p class="text-lg text-gray-200">
-                        A BP EXPRESS usa Inteligência Artificial para organizar suas entregas. Totalmente gratuita, sem mensalidades e sem limites!
+                        A BP Moto Express organiza e otimiza suas rotas de entrega de forma inteligente. 100% gratuito, sem mensalidades!
                     </p>
-                    <div class="flex flex-wrap gap-4">
-                        <button onclick="mostrarCadastro()" class="px-8 py-4 bg-bp-gold rounded-lg font-semibold btn-hover text-lg">
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <button onclick="abrirCadastro()" class="btn btn-primary text-lg">
                             <i class="fa-solid fa-rocket mr-2"></i> Começar Agora — Grátis
                         </button>
-                        <a href="#recursos" class="px-8 py-4 border border-white rounded-lg font-semibold hover:bg-white/10 transition">
+                        <a href="#recursos" class="btn btn-outline text-lg">
                             Conhecer a Plataforma
                         </a>
                     </div>
-                    <div class="flex gap-8 pt-4">
-                        <div><p class="text-3xl font-bold text-bp-gold">100%</p><p class="text-sm text-gray-300">Grátis para sempre</p></div>
-                        <div><p class="text-3xl font-bold text-bp-gold">30%</p><p class="text-sm text-gray-300">Economia em rotas</p></div>
-                        <div><p class="text-3xl font-bold text-bp-gold">Ilimitado</p><p class="text-sm text-gray-300">Entregas e usuários</p></div>
+                    <div class="flex gap-8 justify-center md:justify-start text-center">
+                        <div>
+                            <p class="text-3xl font-bold text-bp-gold">100%</p>
+                            <p class="text-sm text-gray-300">Gratuito</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-bp-gold">+500</p>
+                            <p class="text-sm text-gray-300">Entregas/mês</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-bp-gold">24h</p>
+                            <p class="text-sm text-gray-300">Suporte</p>
+                        </div>
                     </div>
                 </div>
                 <div class="md:w-1/2 flex justify-center">
-                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600" alt="Logística BP Express" class="rounded-2xl shadow-soft w-full max-w-md">
+                    <div class="relative">
+                        <div class="w-80 h-80 rounded-full bg-bp-gold/20 absolute -top-4 -left-4"></div>
+                        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=600&h=400&fit=crop" 
+                             alt="Entregador BP Moto Express" 
+                             class="rounded-2xl shadow-2xl w-full max-w-md relative z-10 object-cover h-80">
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="recursos" class="py-20 px-4">
+        <section id="recursos" class="py-24 px-4 bg-white">
             <div class="container mx-auto">
                 <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-bp-dark mb-4">Tudo que você precisa</h2>
-                    <p class="text-lg text-bp-gray max-w-2xl mx-auto">Plataforma completa de gestão de entregas com Inteligência Artificial — gratuita, sem pegadinhas!</p>
+                    <h2 class="text-3xl md:text-4xl font-bold font-display text-bp-dark mb-4">Tudo que Você Precisa</h2>
+                    <p class="text-lg text-bp-gray max-w-2xl mx-auto">Plataforma completa para gerenciar entregas, rotas e entregadores — tudo de graça!</p>
                 </div>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="bg-white p-8 rounded-2xl shadow-soft card-hover">
-                        <i class="fa-solid fa-route text-bp-gold text-4xl mb-4"></i>
+                    <div class="bg-bp-light rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                        <i class="fa-solid fa-route text-4xl text-bp-gold mb-4"></i>
                         <h3 class="text-xl font-bold mb-2">Rotas Inteligentes</h3>
-                        <p class="text-bp-gray">A IA calcula a melhor sequência de entregas automaticamente, economizando tempo e combustível.</p>
+                        <p class="text-bp-gray">Calcula a melhor rota automaticamente, economizando tempo e combustível.</p>
                     </div>
-                    <div class="bg-white p-8 rounded-2xl shadow-soft card-hover">
-                        <i class="fa-solid fa-robot text-bp-gold text-4xl mb-4"></i>
-                        <h3 class="text-xl font-bold mb-2">Inteligência Artificial</h3>
-                        <p class="text-bp-gray">Análise automática de endereços, prioridades e disponibilidade dos entregadores.</p>
+                    <div class="bg-bp-light rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                        <i class="fa-solid fa-boxes-stacked text-4xl text-bp-gold mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Gestão de Pedidos</h3>
+                        <p class="text-bp-gray">Cadastre e acompanhe todos os pedidos com status atualizado em tempo real.</p>
                     </div>
-                    <div class="bg-white p-8 rounded-2xl shadow-soft card-hover">
-                        <i class="fa-solid fa-map-location-dot text-bp-gold text-4xl mb-4"></i>
+                    <div class="bg-bp-light rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                        <i class="fa-solid fa-motorcycle text-4xl text-bp-gold mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Controle de Entregadores</h3>
+                        <p class="text-bp-gray">Gerencie sua equipe, veja quem está disponível e acompanhe cada entrega.</p>
+                    </div>
+                    <div class="bg-bp-light rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                        <i class="fa-solid fa-map-location-dot text-4xl text-bp-gold mb-4"></i>
                         <h3 class="text-xl font-bold mb-2">Mapa Interativo</h3>
-                        <p class="text-bp-gray">Visualize todos os pontos da rota no mapa e acompanhe o status de cada entrega.</p>
+                        <p class="text-bp-gray">Visualize todas as entregas no mapa com distância e tempo estimado.</p>
                     </div>
-                    <div class="bg-white p-8 rounded-2xl shadow-soft card-hover">
-                        <i class="fa-solid fa-chart-pie text-bp-gold text-4xl mb-4"></i>
-                        <h3 class="text-xl font-bold mb-2">Painel de Controle</h3>
-                        <p class="text-bp-gray">Métricas, desempenho e relatórios completos da sua operação de entregas.</p>
+                    <div class="bg-bp-light rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                        <i class="fa-solid fa-chart-pie text-4xl text-bp-gold mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Relatórios</h3>
+                        <p class="text-bp-gray">Saiba quantas entregas foram feitas, valores, horários e muito mais.</p>
                     </div>
-                    <div class="bg-white p-8 rounded-2xl shadow-soft card-hover">
-                        <i class="fa-solid fa-users text-bp-gold text-4xl mb-4"></i>
-                        <h3 class="text-xl font-bold mb-2">Gestão de Equipe</h3>
-                        <p class="text-bp-gray">Cadastre e gerencie seus entregadores, veja quem está disponível e acompanhe cada um.</p>
-                    </div>
-                    <div class="bg-white p-8 rounded-2xl shadow-soft card-hover">
-                        <i class="fa-solid fa-gift text-bp-gold text-4xl mb-4"></i>
-                        <h3 class="text-xl font-bold mb-2">Totalmente Gratuito</h3>
-                        <p class="text-bp-gray">Sem mensalidade, sem limites, sem custos. Use o quanto quiser, para sempre!</p>
+                    <div class="bg-bp-light rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                        <i class="fa-solid fa-mobile-screen-button text-4xl text-bp-gold mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Funciona no Celular</h3>
+                        <p class="text-bp-gray">Acesse de qualquer lugar, pelo celular, tablet ou computador.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="sobre" class="py-20 px-4 bg-bp-light">
+        <section id="sobre" class="py-24 px-4 bg-bp-light">
             <div class="container mx-auto flex flex-col md:flex-row items-center gap-12">
                 <div class="md:w-1/2">
-                    <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=600" alt="Equipe BP Express" class="rounded-2xl shadow-soft w-full">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop" 
+                         alt="Sobre a BP Moto Express" 
+                         class="rounded-2xl shadow-lg w-full object-cover h-80">
                 </div>
                 <div class="md:w-1/2 space-y-6">
-                    <h2 class="text-3xl md:text-4xl font-bold text-bp-dark">Sobre a BP EXPRESS</h2>
+                    <h2 class="text-3xl md:text-4xl font-bold font-display text-bp-dark">Sobre a BP Moto Express</h2>
                     <p class="text-lg text-bp-gray">
-                        Nascemos para revolucionar a logística. Com tecnologia de ponta e Inteligência Artificial, conectamos pedidos, entregadores e clientes de forma simples, rápida e — acima de tudo — gratuita!
+                        Nascemos para facilitar a vida de quem trabalha com entregas. Nossa plataforma foi criada para ser simples, eficiente e — o melhor de tudo — totalmente gratuita.
                     </p>
                     <ul class="space-y-3">
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-bp-gold text-xl"></i> 100% gratuito, sem mensalidade</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-bp-gold text-xl"></i> Funciona no celular e no computador</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-bp-gold text-xl"></i> Inteligência Artificial integrada</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-bp-gold text-xl"></i> Código livre — é seu!</li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-bp-gold text-xl mt-1"></i>
+                            <span>Sem taxas escondidas — é grátis de verdade</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-bp-gold text-xl mt-1"></i>
+                            <span>Interface simples, fácil de usar</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-bp-gold text-xl mt-1"></i>
+                            <span>Segurança dos seus dados garantida</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-bp-gold text-xl mt-1"></i>
+                            <span>Atualizações e melhorias constantes</span>
+                        </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <footer class="bg-bp-dark text-white py-12 px-4">
+        <footer class="gradient-bp text-white py-12 px-4">
             <div class="container mx-auto">
                 <div class="grid md:grid-cols-3 gap-8">
                     <div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <i class="fa-solid fa-truck-fast text-bp-gold text-2xl"></i>
-                            <span class="text-xl font-bold">BP EXPRESS</span>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-bp-gold flex items-center justify-center">
+                                <span class="text-bp-dark font-black">BP</span>
+                            </div>
+                            <span class="text-xl font-bold font-display">BP Moto Express</span>
                         </div>
-                        <p class="text-gray-400">Entregas mais inteligentes. Rotas mais eficientes. 100% grátis.</p>
+                        <p class="text-gray-300">Entregas com agilidade, confiança e tecnologia.</p>
                     </div>
                     <div>
-                        <h4 class="font-bold mb-4">Plataforma</h4>
-                        <ul class="space-y-2 text-gray-400">
+                        <h4 class="font-bold text-lg mb-4">Plataforma</h4>
+                        <ul class="space-y-2 text-gray-300">
                             <li><a href="#recursos" class="hover:text-bp-gold">Recursos</a></li>
-                            <li><a href="#sobre" class="hover:text-bp-gold">Sobre</a></li>
+                            <li><a href="#sobre" class="hover:text-bp-gold">Sobre Nós</a></li>
                         </ul>
                     </div>
                     <div>
-                        <h4 class="font-bold mb-4">Contato</h4>
-                        <ul class="space-y-2 text-gray-400">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-envelope"></i> contato@bpexpress.com</li>
+                        <h4 class="font-bold text-lg mb-4">Contato</h4>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-envelope"></i> contato@bpmotoexpress.com</li>
                         </ul>
                     </div>
                 </div>
-                <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500">
-                    <p>&copy; 2026 BP EXPRESS. Todos os direitos reservados — Plataforma 100% Gratuita.</p>
+                <div class="border-t border-white/20 mt-8 pt-8 text-center text-gray-400">
+                    <p>&copy; 2026 BP Moto Express. Todos os direitos reservados — Plataforma 100% Gratuita.</p>
                 </div>
             </div>
         </footer>
     </div>
 
-    <!-- ========== TELA DE LOGIN ========== -->
-    <div id="tela-login" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl shadow-soft w-full max-w-md p-8 relative">
-            <button onclick="fecharModais()" class="absolute top-4 right-4 text-gray-400 hover:text-bp-dark text-2xl">
+    <!-- TELA DE LOGIN -->
+    <div id="modal-login" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative">
+            <button onclick="fecharModais()" class="absolute top-4 right-4 text-bp-gray hover:text-bp-dark text-2xl">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="text-center mb-8">
-                <i class="fa-solid fa-truck-fast text-bp-gold text-4xl mb-2"></i>
-                <h2 class="text-2xl font-bold text-bp-dark">Entrar na BP EXPRESS</h2>
-                <p class="text-bp-gray">Acesse sua conta — Gratuito</p>
-            </div>
-            <form onsubmit="fazerLogin(event)">
-                <div class="space-y-4">
-                    <div>
-                        <label class="block mb-2 font-medium">E-mail</label>
-                        <input type="email" id="login-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold" placeholder="seu@email.com" required>
-                    </div>
-                    <div>
-                        <label class="block mb-2 font-medium">Senha</label>
-                        <input type="password" id="login-senha" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold" placeholder="••••••••" required>
-                    </div>
-                    <button type="submit" class="w-full py-3 bg-bp-gold text-white rounded-lg font-semibold btn-hover">Entrar</button>
+                <div class="w-16 h-16 rounded-full bg-bp-gold flex items-center justify-center mx-auto mb-4">
+                    <span class="text-bp-dark font-black text-2xl">BP</span>
                 </div>
+                <h2 class="text-2xl font-bold font-display text-bp-dark">Entrar</h2>
+                <p class="text-bp-gray">Acesse sua conta</p>
+            </div>
+            <form onsubmit="fazerLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block mb-2 font-medium">E-mail</label>
+                    <input type="email" id="email-login" required 
+                           class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold focus:ring-2 focus:ring-bp-gold/20 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block mb-2 font-medium">Senha</label>
+                    <input type="password" id="senha-login" required 
+                           class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold focus:ring-2 focus:ring-bp-gold/20 outline-none transition-all">
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Entrar</button>
             </form>
             <p class="text-center mt-6 text-bp-gray">
-                Não tem conta? <a href="#" onclick="mostrarCadastro(); return false;" class="text-bp-medium font-medium hover:underline">Cadastre-se — É grátis!</a>
+                Não tem conta? 
+                <a href="#" onclick="fecharModais(); abrirCadastro(); return false;" class="text-bp-primary font-bold hover:underline">Criar conta</a>
             </p>
         </div>
     </div>
 
-    <!-- ========== TELA DE CADASTRO ========== -->
-    <div id="tela-cadastro" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl shadow-soft w-full max-w-md p-8 relative my-8">
-            <button onclick="fecharModais()" class="absolute top-4 right-4 text-gray-400 hover:text-bp-dark text-2xl">
+    <!-- TELA DE CADASTRO -->
+    <div id="modal-cadastro" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative my-8">
+            <button onclick="fecharModais()" class="absolute top-4 right-4 text-bp-gray hover:text-bp-dark text-2xl">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="text-center mb-8">
-                <i class="fa-solid fa-truck-fast text-bp-gold text-4xl mb-2"></i>
-                <h2 class="text-2xl font-bold text-bp-dark">Criar Conta</h2>
-                <p class="text-bp-gray">Totalmente gratuito — sem mensalidade!</p>
-            </div>
-            <form onsubmit="fazerCadastro(event)">
-                <div class="space-y-4">
-                    <div>
-                        <label class="block mb-2 font-medium">Nome Completo</label>
-                        <input type="text" id="cadastro-nome" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold" required>
-                    </div>
-                    <div>
-                        <label class="block mb-2 font-medium">E-mail</label>
-                        <input type="email" id="cadastro-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold" required>
-                    </div>
-                    <div>
-                        <label class="block mb-2 font-medium">Telefone</label>
-                        <input type="tel" id="cadastro-telefone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold" required>
-                    </div>
-                    <div>
-                        <label class="block mb-2 font-medium">Tipo de Usuário</label>
-                        <select id="cadastro-tipo" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold">
-                            <option value="administrador">Administrador</option>
-                            <option value="gerente">Gerente</option>
-                            <option value="entregador">Entregador</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block mb-2 font-medium">Senha</label>
-                        <input type="password" id="cadastro-senha" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold" required>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <input type="checkbox" id="cadastro-termos" class="mt-1 accent-bp-gold" required>
-                        <label for="cadastro-termos" class="text-sm text-bp-gray">Li e concordo com os termos. Gratuito para sempre!</label>
-                    </div>
-                    <button type="submit" class="w-full py-3 bg-bp-gold text-white rounded-lg font-semibold btn-hover">Criar Conta — Grátis</button>
+                <div class="w-16 h-16 rounded-full bg-bp-gold flex items-center justify-center mx-auto mb-4">
+                    <span class="text-bp-dark font-black text-2xl">BP</span>
                 </div>
+                <h2 class="text-2xl font-bold font-display text-bp-dark">Criar Conta</h2>
+                <p class="text-bp-gray">É grátis! Preencha seus dados</p>
+            </div>
+            <form onsubmit="fazerCadastro(event)" class="space-y-4">
+                <div>
+                    <label class="block mb-2 font-medium">Nome Completo</label>
+                    <input type="text" id="nome-cadastro" required 
+                           class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold focus:ring-2 focus:ring-bp-gold/20 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block mb-2 font-medium">E-mail</label>
+                    <input type="email" id="email-cadastro" required 
+                           class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold focus:ring-2 focus:ring-bp-gold/20 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block mb-2 font-medium">Telefone</label>
+                    <input type="tel" id="telefone-cadastro" 
+                           class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold focus:ring-2 focus:ring-bp-gold/20 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block mb-2 font-medium">Tipo de Usuário</label>
+                    <select id="tipo-cadastro" 
+                            class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold focus:ring-2 focus:ring-bp-gold/20 outline-none transition-all">
+                        <option value="administrador">Administrador / Dono</option>
+                        <option value="entregador">Entregador</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 font-medium">Senha</label>
+                    <input type="password" id="senha-cadastro" required 
+                           class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold focus:ring-2 focus:ring-bp-gold/20 outline-none transition-all">
+                </div>
+                <div class="flex items-start gap-2">
+                    <input type="checkbox" id="termos" required class="mt-1 accent-bp-gold">
+                    <label for="termos" class="text-sm text-bp-gray">Li e concordo com os termos de uso</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Criar Conta — Grátis</button>
             </form>
             <p class="text-center mt-6 text-bp-gray">
-                Já tem conta? <a href="#" onclick="mostrarLogin(); return false;" class="text-bp-medium font-medium hover:underline">Entrar</a>
+                Já tem conta? 
+                <a href="#" onclick="fecharModais(); abrirLogin(); return false;" class="text-bp-primary font-bold hover:underline">Entrar</a>
             </p>
         </div>
     </div>
 
-    <!-- ========== PAINEL PRINCIPAL ========== -->
+    <!-- PAINEL PRINCIPAL (depois de logar) -->
     <div id="painel-principal" class="hidden">
-        <aside class="fixed left-0 top-0 h-full w-64 bg-bp-dark text-white shadow-lg z-40 hidden md:block">
-            <div class="p-4 border-b border-gray-700">
-                <a href="#" class="flex items-center gap-2">
-                    <i class="fa-solid fa-truck-fast text-bp-gold text-2xl"></i>
-                    <span class="text-xl font-bold">BP EXPRESS</span>
+        <aside class="fixed left-0 top-0 h-full w-64 gradient-bp text-white shadow-lg z-40 hidden md:block">
+            <div class="p-4 border-b border-white/20">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-bp-gold flex items-center justify-center">
+                        <span class="text-bp-dark font-black">BP</span>
+                    </div>
+                    <div>
+                        <span class="font-bold font-display">BP Moto Express</span>
+                        <p class="text-xs text-bp-gold">Painel de Controle</p>
+                    </div>
                 </a>
             </div>
             <nav class="p-4 space-y-2">
-                <button onclick="mostrarSecao('dashboard')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-bp-medium/30 hover:bg-bp-medium/50 transition secao-btn" data-secao="dashboard">
+                <button onclick="mostrarSecao('dashboard')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-bp-gold/20 hover:bg-bp-gold/40 transition-colors text-left secao-btn" data-secao="dashboard">
                     <i class="fa-solid fa-chart-pie w-5 text-center"></i>
                     <span>Dashboard</span>
                 </button>
-                <button onclick="mostrarSecao('entregas')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-medium/50 transition secao-btn" data-secao="entregas">
-                    <i class="fa-solid fa-box w-5 text-center"></i>
-                    <span>Entregas</span>
+                <button onclick="mostrarSecao('pedidos')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-gold/20 transition-colors text-left secao-btn" data-secao="pedidos">
+                    <i class="fa-solid fa-boxes-stacked w-5 text-center"></i>
+                    <span>Pedidos</span>
                 </button>
-                <button onclick="mostrarSecao('rotas')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-medium/50 transition secao-btn" data-secao="rotas">
-                    <i class="fa-solid fa-map-location-dot w-5 text-center"></i>
-                    <span>Rotas e Mapa</span>
+                <button onclick="mostrarSecao('rotas')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-gold/20 transition-colors text-left secao-btn" data-secao="rotas">
+                    <i class="fa-solid fa-route w-5 text-center"></i>
+                    <span>Rotas</span>
                 </button>
-                <button onclick="mostrarSecao('ia')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-medium/50 transition secao-btn" data-secao="ia">
-                    <i class="fa-solid fa-robot w-5 text-center text-bp-gold"></i>
-                    <span>BP Express AI</span>
-                </button>
-                <button onclick="mostrarSecao('entregadores')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-medium/50 transition secao-btn" data-secao="entregadores">
+                <button onclick="mostrarSecao('entregadores')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-gold/20 transition-colors text-left secao-btn" data-secao="entregadores">
                     <i class="fa-solid fa-users w-5 text-center"></i>
                     <span>Entregadores</span>
                 </button>
-                <button onclick="mostrarSecao('pedidos')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-medium/50 transition secao-btn" data-secao="pedidos">
-                    <i class="fa-solid fa-receipt w-5 text-center"></i>
-                    <span>Pedidos</span>
+                <button onclick="mostrarSecao('configuracoes')" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-bp-gold/20 transition-colors text-left secao-btn" data-secao="configuracoes">
+                    <i class="fa-solid fa-gear w-5 text-center"></i>
+                    <span>Configurações</span>
                 </button>
             </nav>
-            <div class="absolute bottom-0 w-full p-4 border-t border-gray-700">
-                <button onclick="sairDaConta()" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-400 hover:bg-red-500/20 transition">
+            <div class="absolute bottom-0 w-full p-4 border-t border-white/20">
+                <button onclick="sairDaConta()" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-red-600/20 hover:bg-red-600/40 transition-colors text-left text-red-300 hover:text-white">
                     <i class="fa-solid fa-right-from-bracket w-5 text-center"></i>
                     <span>Sair</span>
                 </button>
             </div>
         </aside>
 
-        <header class="md:hidden fixed top-0 left-0 w-full bg-bp-dark text-white p-4 flex justify-between items-center z-30">
+        <header class="md:hidden fixed top-0 left-0 w-full gradient-bp text-white p-4 flex justify-between items-center z-30">
             <a href="#" class="flex items-center gap-2">
-                <i class="fa-solid fa-truck-fast text-bp-gold text-xl"></i>
-                <span class="font-bold">BP EXPRESS</span>
+                <div class="w-8 h-8 rounded-full bg-bp-gold flex items-center justify-center">
+                    <span class="text-bp-dark font-black text-sm">BP</span>
+                </div>
+                <span class="font-bold">BP Moto Express</span>
             </a>
-            <button onclick="alternarMenuLateral()" class="text-2xl">
-                <i class="fa-solid fa-bars"></i>
+            <button onclick="sairDaConta()" class="text-xl">
+                <i class="fa-solid fa-right-from-bracket"></i>
             </button>
         </header>
 
         <nav class="md:hidden fixed bottom-0 left-0 w-full bg-white shadow-lg border-t z-30 flex justify-around py-2">
-            <button onclick="mostrarSecao('dashboard')" class="flex flex-col items-center px-2 py-1 text-bp-dark secao-btn-mobile" data-secao="dashboard">
-                <i class="fa-solid fa-chart-pie text-lg"></i>
+            <button onclick="mostrarSecao('dashboard')" class="flex flex-col items-center px-2 py-1 text-bp-dark secao-btn" data-secao="dashboard">
+                <i class="fa-solid fa-chart-pie text-xl"></i>
                 <span class="text-xs">Início</span>
             </button>
-            <button onclick="mostrarSecao('entregas')" class="flex flex-col items-center px-2 py-1 text-bp-gray secao-btn-mobile" data-secao="entregas">
-                <i class="fa-solid fa-box text-lg"></i>
-                <span class="text-xs">Entregas</span>
+            <button onclick="mostrarSecao('pedidos')" class="flex flex-col items-center px-2 py-1 text-bp-gray secao-btn" data-secao="pedidos">
+                <i class="fa-solid fa-boxes-stacked text-xl"></i>
+                <span class="text-xs">Pedidos</span>
             </button>
-            <button onclick="mostrarSecao('rotas')" class="flex flex-col items-center px-2 py-1 text-bp-gray secao-btn-mobile" data-secao="rotas">
-                <i class="fa-solid fa-map-location-dot text-lg"></i>
+            <button onclick="mostrarSecao('rotas')" class="flex flex-col items-center px-2 py-1 text-bp-gray secao-btn" data-secao="rotas">
+                <i class="fa-solid fa-route text-xl"></i>
                 <span class="text-xs">Rotas</span>
             </button>
-            <button onclick="mostrarSecao('ia')" class="flex flex-col items-center px-2 py-1 text-bp-gray secao-btn-mobile" data-secao="ia">
-                <i class="fa-solid fa-robot text-lg text-bp-gold"></i>
-                <span class="text-xs">IA</span>
-            </button>
-            <button onclick="mostrarSecao('entregadores')" class="flex flex-col items-center px-2 py-1 text-bp-gray secao-btn-mobile" data-secao="entregadores">
-                <i class="fa-solid fa-users text-lg"></i>
+            <button onclick="mostrarSecao('entregadores')" class="flex flex-col items-center px-2 py-1 text-bp-gray secao-btn" data-secao="entregadores">
+                <i class="fa-solid fa-users text-xl"></i>
                 <span class="text-xs">Equipe</span>
             </button>
         </nav>
 
         <main class="md:ml-64 pt-16 md:pt-0 pb-20 md:pb-0 min-h-screen bg-gray-50">
-            <div class="bg-white shadow-sm px-6 py-4 flex justify-between items-center sticky top-0 z-20">
-                <h1 id="titulo-pagina" class="text-xl font-bold text-bp-dark">Dashboard</h1>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-bp-medium flex items-center justify-center text-white font-bold">A</div>
-                    <span class="hidden md:inline font-medium">Admin</span>
-                </div>
-            </div>
-
-            <!-- DASHBOARD -->
-            <section id="secao-dashboard" class="secao-conteudo p-6 space-y-8">
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                    <div class="bg-white rounded-xl shadow-soft p-5 card-hover">
-                        <p class="text-bp-gray text-sm">Entregas Hoje</p>
-                        <p class="text-3xl font-bold text-bp-dark mt-1">24</p>
-                    </div>
-                    <div class="bg-white rounded-xl shadow-soft p-5 card-hover">
-                        <p class="text-bp-gray text-sm">Concluídas</p>
-                        <p class="text-3xl font-bold text-green-500 mt-1">12</p>
-                    </div>
-                    <div class="bg-white rounded-xl shadow-soft p-5 card-hover">
-                        <p class="text-bp-gray text-sm">Em Andamento</p>
-                        <p class="text-3xl font-bold text-blue-500 mt-1">5</p>
-                    </div>
-                    <div class="bg-white rounded-xl shadow-soft p-5 card-hover">
-                        <p class="text-bp-gray text-sm">Pendentes</p>
-                        <p class="text-3xl font-bold text-yellow-500 mt-1">7</p>
-                    </div>
-                    <div class="bg-white rounded-xl shadow-soft p-5 card-hover">
-                        <p class="text-bp-gray text-sm">Rotas Ativas</p>
-                        <p class="text-3xl font-bold text-purple-500 mt-1">4</p>
-                    </div>
-                    <div class="bg-white rounded-xl shadow-soft p-5 card-hover">
-                        <p class="text-bp-gray text-sm">Economia</p>
-                        <p class="text-3xl font-bold text-bp-gold mt-1">18km</p>
-                    </div>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-white rounded-xl shadow-soft p-6">
-                        <h3 class="font-bold text-lg mb-4">Entregas — Últimos 7 Dias</h3>
-                        <div class="h-64">
-                            <canvas id="grafico-entregas"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-xl shadow-soft p-6">
-                        <h3 class="font-bold text-lg mb-4">Status das Entregas</h3>
-                        <div class="h-64 flex items-center justify-center">
-                            <canvas id="grafico-status"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-soft p-6">
-                    <h3 class="font-bold text-lg mb-4">Entregas Recentes</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full min-w-[600px]">
-                            <thead>
-                                <tr class="text-left text-bp-gray border-b">
-                                    <th class="pb-3 font-medium">Pedido</th>
-                                    <th class="pb-3 font-medium">Cliente</th>
-                                    <th class="pb-3 font-medium">Endereço</th>
-                                    <th class="pb-3 font-medium">Entregador</th>
-                                    <th class="pb-3 font-medium">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y">
-                                <tr class="hover:bg-gray-50">
-                                    <td class="py-3">#8821</td>
-                                    <td>João Silva</td>
-                                    <td class="max-w-[150px] truncate">R. das Flores, 123 — Centro</td>
-                                    <td>Carlos</td>
-                                    <td><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> Entregue</span></td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="py-3">#8822</td>
-                                    <td>Maria Santos</td>
-                                    <td class="max-w-[150px] truncate">Av. Brasil, 500 — Praia</td>
-                                    <td>Beatriz</td>
-                                    <td><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Em rota</span></td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="py-3">#8823</td>
-                                    <td>Pedro Costa</td>
-                                    <td class="max-w-[150px] truncate">R. Atlântica, 78 — Bairro Novo</td>
-                                    <td>—</td>
-                                    <td><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Pendente</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ENTREGAS -->
-            <section id="secao-entregas" class="secao-conteudo hidden p-6 space-y-6">
-                <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
-                    <h2 class="text-xl font-bold">Gerenciar Entregas</h2>
-                    <button onclick="abrirModalEntrega()" class="px-5 py-3 bg-bp-gold text-white rounded-lg font-semibold btn-hover">
-                        <i class="fa-solid fa-plus mr-2"></i> Nova Entrega
-                    </button>
-                </div>
-                <div class="bg-white rounded-xl shadow-soft p-4">
-                    <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 md:p-8">
+                <!-- DASHBOARD -->
+                <section id="secao-dashboard" class="secao-painel">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                         <div>
-                            <label class="block mb-2 text-sm font-medium text-bp-gray">Filtrar por status</label>
-                            <select class="w-full px-4 py-2 border rounded-lg">
-                                <option>Todos</option>
-                                <option>Pendentes</option>
-                                <option>Em rota</option>
-                                <option>Entregues</option>
-                            </select>
+                            <h1 class="text-2xl md:text-3xl font-bold font-display text-bp-dark">Dashboard</h1>
+                            <p class="text-bp-gray">Visão geral das suas entregas</p>
                         </div>
-                        <div>
-                            <label class="block mb-2 text-sm font-medium text-bp-gray">Buscar</label>
-                            <input type="text" placeholder="Pedido, cliente..." class="w-full px-4 py-2 border rounded-lg">
-                        </div>
-                        <div class="flex items-end">
-                            <button onclick="otimizarRotas()" class="w-full px-5 py-2 bg-bp-medium text-white rounded-lg font-semibold hover:bg-bp-dark transition">
-                                <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Otimizar Rota com IA
-                            </button>
-                        </div>
+                        <button onclick="alerta('Função de adicionar pedido em breve!')" class="btn btn-primary">
+                            <i class="fa-solid fa-plus mr-2"></i>Novo Pedido
+                        </button>
                     </div>
-                </div>
-                <div class="bg-white rounded-xl shadow-soft overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full min-w-[800px]">
-                            <thead class="bg-gray-50">
-                                <tr class="text-left text-bp-gray">
-                                    <th class="px-4 py-3 font-medium"><input type="checkbox" class="accent-bp-gold"></th>
-                                    <th class="px-4 py-3 font-medium">Pedido</th>
-                                    <th class="px-4 py-3 font-medium">Cliente</th>
-                                    <th class="px-4 py-3 font-medium">Endereço</th>
-                                    <th class="px-4 py-3 font-medium">Status</th>
-                                    <th class="px-4 py-3 font-medium">Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y">
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-4 py-3"><input type="checkbox" class="accent-bp-gold"></td>
-                                    <td>#001</td>
-                                    <td>João Silva</td>
-                                    <td>R. das Flores, 123 — Centro</td>
-                                    <td><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Pendente</span></td>
-                                    <td><button class="text-bp-medium hover:underline">Editar</button></td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-4 py-3"><input type="checkbox" class="accent-bp-gold"></td>
-                                    <td>#002</td>
-                                    <td>Maria Santos</td>
-                                    <td>Av. Brasil, 500 — Praia</td>
-                                    <td><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Em rota</span></td>
-                                    <td><button class="text-bp-medium hover:underline">Editar</button></td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-4 py-3"><input type="checkbox" class="accent-bp-gold"></td>
-                                    <td>#003</td>
-                                    <td>Pedro Costa</td>
-                                    <td>R. Atlântica, 78 — Bairro Novo</td>
-                                    <td><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> Entregue</span></td>
-                                    <td><button class="text-bp-medium hover:underline">Editar</button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
 
-            <!-- ROTAS E MAPA -->
-            <section id="secao-rotas" class="secao-conteudo hidden p-6 space-y-6">
-                <h2 class="text-xl font-bold">Rotas e Mapa Interativo</h2>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="md:col-span-2 bg-white rounded-xl shadow-soft p-6">
-                        <h3 class="font-bold text-lg mb-4">Mapa das Entregas</h3>
-                        <div class="w-full h-[500px] bg-gray-100 rounded-lg flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fa-solid fa-map-location-dot text-6xl text-bp-medium mb-4"></i>
-                                <p class="text-bp-gray text-lg">Mapa interativo aqui</p>
-                                <p class="text-sm text-bp-gray mt-2">Visualize todos os pontos da rota</p>
-                                <button class="mt-4 px-5 py-2 bg-bp-gold text-white rounded-lg font-semibold btn-hover">
-                                    <i class="fa-solid fa-location-crosshairs mr-2"></i> Carregar Mapa
-                                </button>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-2xl shadow p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-12 h-12 rounded-lg bg-bp-primary/10 flex items-center justify-center text-bp-primary text-2xl">
+                                    <i class="fa-solid fa-box"></i>
+                                </div>
+                                <span class="text-green-500 text-sm font-medium">+12%</span>
                             </div>
+                            <p class="text-3xl font-bold text-bp-dark">24</p>
+                            <p class="text-bp-gray">Total de Pedidos</p>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center text-green-600 text-2xl">
+                                    <i class="fa-solid fa-check-circle"></i>
+                                </div>
+                                <span class="text-green-500 text-sm font-medium">+8%</span>
+                            </div>
+                            <p class="text-3xl font-bold text-bp-dark">18</p>
+                            <p class="text-bp-gray">Entregues</p>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-600 text-2xl">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                            </div>
+                            <p class="text-3xl font-bold text-bp-dark">4</p>
+                            <p class="text-bp-gray">Em Andamento</p>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center text-red-600 text-2xl">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                </div>
+                            </div>
+                            <p class="text-3xl font-bold text-bp-dark">2</p>
+                            <p class="text-bp-gray">Pendentes</p>
                         </div>
                     </div>
-                    <div class="bg-white rounded-xl shadow-soft p-6 space-y-4">
-                        <h3 class="font-bold text-lg">Ordem da Rota</h3>
-                        <div class="space-y-3" id="lista-rota">
-                            <div class="p-3 border rounded-lg flex items-center gap-3 bg-bp-light/50">
-                                <span class="w-8 h-8 rounded-full bg-bp-gold text-white flex items-center justify-center font-bold shrink-0">1</span>
-                                <div class="flex-1 min-w-0">
-                                    <p class="font-medium truncate">João Silva</p>
-                                    <p class="text-sm text-bp-gray truncate">R. das Flores, 123 — Centro</p>
-                                </div>
-                                <span class="w-3 h-3 rounded-full bg-yellow-400 shrink-0"></span>
-                            </div>
-                            <div class="p-3 border rounded-lg flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-full bg-bp-gold text-white flex items-center justify-center font-bold shrink-0">2</span>
-                                <div class="flex-1 min-w-0">
-                                    <p class="font-medium truncate">Maria Santos</p>
-                                    <p class="text-sm text-bp-gray truncate">Av. Brasil, 500 — Praia</p>
-                                </div>
-                                <span class="w-3 h-3 rounded-full bg-blue-500 shrink-0"></span>
-                            </div>
-                            <div class="p-3 border rounded-lg flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-full bg-bp-gold text-white flex items-center justify-center font-bold shrink-0">3</span>
-                                <div class="flex-1 min-w-0">
-                                    <p class="font-medium truncate">Pedro Costa</p>
-                                    <p class="text-sm text-bp-gray truncate">R. Atlântica, 78 — Bairro Novo</p>
-                                </div>
-                                <span class="w-3 h-3 rounded-full bg-green-500 shrink-0"></span>
-                            </div>
-                        </div>
-                        <div class="pt-2 border-t">
-                            <p class="text-sm text-bp-gray mb-3">Altere a ordem arrastando os itens</p>
-                            <button onclick="otimizarRotas()" class="w-full py-3 bg-bp-medium text-white rounded-lg font-semibold hover:bg-bp-dark transition">
-                                <i class="fa-solid fa-robot mr-2"></i> Otimizar com IA
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
-            <!-- BP EXPRESS AI -->
-            <section id="secao-ia" class="secao-conteudo hidden p-6 space-y-6">
-                <div class="bg-gradient-to-r from-bp-dark to-bp-medium rounded-2xl p-8 text-white">
-                    <div class="flex items-center gap-4 mb-4">
-                        <i class="fa-solid fa-robot text-bp-gold text-4xl"></i>
-                        <div>
-                            <h2 class="text-2xl font-bold">BP Express AI</h2>
-                            <p class="text-gray-300">Inteligência Artificial otimizando suas entregas — alimentado pela XCloud AI</p>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-2xl shadow p-6">
+                            <h3 class="text-lg font-bold mb-4">Entregas dos Últimos 7 Dias</h3>
+                            <div class="h-64">
+                                <canvas id="grafico-entregas"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow p-6">
+                            <h3 class="text-lg font-bold mb-4">Status das Entregas</h3>
+                            <div class="h-64">
+                                <canvas id="grafico-status"></canvas>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-white rounded-xl shadow-soft p-6 space-y-4">
-                        <h3 class="font-bold text-lg">O que você deseja fazer?</h3>
-                        <div class="space-y-3">
-                            <button onclick="enviarComandoIA('organizar')" class="w-full text-left p-4 border rounded-lg hover:bg-bp-light transition">
-                                <i class="fa-solid fa-list-ol text-bp-gold mr-3"></i> Organize minhas entregas
-                            </button>
-                            <button onclick="enviarComandoIA('melhor-rota')" class="w-full text-left p-4 border rounded-lg hover:bg-bp-light transition">
-                                <i class="fa-solid fa-route text-bp-gold mr-3"></i> Qual é a melhor rota para hoje?
-                            </button>
-                            <button onclick="enviarComandoIA('por-regiao')" class="w-full text-left p-4 border rounded-lg hover:bg-bp-light transition">
-                                <i class="fa-solid fa-map-location-dot text-bp-gold mr-3"></i> Separe por região
-                            </button>
-                            <button onclick="enviarComandoIA('distribuir')" class="w-full text-left p-4 border rounded-lg hover:bg-bp-light transition">
-                                <i class="fa-solid fa-people-carry-box text-bp-gold mr-3"></i> Distribuir entre entregadores
-                            </button>
-                            <button onclick="enviarComandoIA('economizar')" class="w-full text-left p-4 border rounded-lg hover:bg-bp-light transition">
-                                <i class="fa-solid fa-gas-pump text-bp-gold mr-3"></i> Economizar combustível
-                            </button>
+                </section>
+
+                <!-- PEDIDOS -->
+                <section id="secao-pedidos" class="secao-painel hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold font-display text-bp-dark">Pedidos</h1>
+                            <p class="text-bp-gray">Gerencie todos os seus pedidos</p>
                         </div>
-                        <div class="pt-4">
-                            <label class="block mb-2 font-medium">Ou diga o que precisa:</label>
+                        <button onclick="alerta('Cadastre um novo pedido!')" class="btn btn-primary">
+                            <i class="fa-solid fa-plus mr-2"></i>Novo Pedido
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-bp-light">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left font-bold text-bp-dark">Pedido</th>
+                                        <th class="px-6 py-4 text-left font-bold text-bp-dark">Destinatário</th>
+                                        <th class="px-6 py-4 text-left font-bold text-bp-dark">Status</th>
+                                        <th class="px-6 py-4 text-left font-bold text-bp-dark">Entregador</th>
+                                        <th class="px-6 py-4 text-left font-bold text-bp-dark">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-t">
+                                        <td class="px-6 py-4 font-medium">#001</td>
+                                        <td class="px-6 py-4">João da Silva</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Entregue</span></td>
+                                        <td class="px-6 py-4">Carlos</td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-bp-primary hover:underline">Ver</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-t">
+                                        <td class="px-6 py-4 font-medium">#002</td>
+                                        <td class="px-6 py-4">Maria Santos</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">Em rota</span></td>
+                                        <td class="px-6 py-4">Ana</td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-bp-primary hover:underline">Ver</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-t">
+                                        <td class="px-6 py-4 font-medium">#003</td>
+                                        <td class="px-6 py-4">Pedro Costa</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">Pendente</span></td>
+                                        <td class="px-6 py-4">—</td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-bp-primary hover:underline">Ver</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ROTAS -->
+                <section id="secao-rotas" class="secao-painel hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold font-display text-bp-dark">Rotas</h1>
+                            <p class="text-bp-gray">Planeje e otimize suas rotas</p>
+                        </div>
+                        <button onclick="alerta('Calculando rota...')" class="btn btn-primary">
+                            <i class="fa-solid fa-magic mr-2"></i>Calcular Melhor Rota
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow p-6 mb-6">
+                        <h3 class="text-lg font-bold mb-4">Planejamento de Rota</h3>
+                        <p class="text-bp-gray mb-4">Adicione os endereços e a rota será calculada automaticamente.</p>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block mb-2 font-medium">Ponto de Partida</label>
+                                <input type="text" placeholder="Seu endereço base" class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold outline-none">
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-medium">Pontos de Entrega</label>
+                                <textarea placeholder="Endereço 1, Cidade&#10;Endereço 2, Cidade&#10;Endereço 3, Cidade" rows="5" class="w-full px-4 py-3 rounded-lg border border-bp-gray/30 focus:border-bp-gold outline-none"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow p-6">
+                        <h3 class="text-lg font-bold mb-4">Ordem das Entregas</h3>
+                        <p class="text-bp-gray">A ordem ideal aparecerá aqui depois de calcular a rota.</p>
+                    </div>
+                </section>
+
+                <!-- ENTREGADORES -->
+                <section id="secao-entregadores" class="secao-painel hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold font-display text-bp-dark">Entregadores</h1>
+                            <p class="text-bp-gray">Gerencie sua equipe de entregadores</p>
+                        </div>
+                        <button onclick="alerta('Adicionar novo entregador!')" class="btn btn-primary">
+                            <i class="fa-solid fa-user-plus mr-2"></i>Adicionar
+                        </button>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl shadow p-6">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-16 h-16 rounded-full bg-bp-gold flex items-center justify-center text-bp-dark text-2xl font-bold">C</div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Carlos Mendes</h3>
+                                    <p class="text-bp-gray">Entregador</p>
+                                </div>
+                            </div>
+                            <p class="text-green-600 font-medium mb-4">
+                                <i class="fa-solid fa-circle-check mr-2"></i>Disponível
+                            </p>
                             <div class="flex gap-2">
-                                <input type="text" id="comando-ia" placeholder="Ex: Agrupar entregas próximas..." class="flex-1 px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold">
-                                <button onclick="enviarComandoIA('personalizado')" class="px-5 py-3 bg-bp-gold text-white rounded-lg font-semibold btn-hover">
-                                    <i class="fa-solid fa-paper-plane"></i>
+                                <button class="flex-1 py-2 rounded-lg bg-bp-light text-bp-dark font-medium hover:bg-bp-gold hover:text-bp-dark transition-colors">Editar</button>
+                                <button class="py-2 px-4 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition-colors">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow p-6">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-16 h-16 rounded-full bg-bp-gold flex items-center justify-center text-bp-dark text-2xl font-bold">A</div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Ana Costa</h3>
+                                    <p class="text-bp-gray">Entregadora</p>
+                                </div>
+                            </div>
+                            <p class="text-yellow-600 font-medium mb-4">
+                                <i class="fa-solid fa-clock mr-2"></i>Em entrega
+                            </p>
+                            <div class="flex gap-2">
+                                <button class="flex-1 py-2 rounded-lg bg-bp-light text-bp-dark font-medium hover:bg-bp-gold hover:text-bp-dark transition-colors">Editar</button>
+                                <button class="py-2 px-4 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition-colors">
+                                    <i class="fa-solid fa-trash"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
-                    <div class="bg-white rounded-xl shadow-soft p-6 space-y-4">
-                        <h3 class="font-bold text-lg">Resposta da IA</h3>
-                        <div id="resposta-ia" class="p-4 bg-bp-light rounded-lg min-h-[300px] text-bp-dark">
-                            <p class="text-bp-gray italic">Aqui aparecerá a resposta da inteligência artificial quando você pedir algo...</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- ENTREGADORES -->
-            <section id="secao-entregadores" class="secao-conteudo hidden p-6 space-y-6">
-                <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
-                    <h2 class="text-xl font-bold">Equipe de Entregadores</h2>
-                    <button class="px-5 py-3 bg-bp-gold text-white rounded-lg font-semibold btn-hover">
-                        <i class="fa-solid fa-user-plus mr-2"></i> Cadastrar Entregador
-                    </button>
-                </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-xl shadow-soft p-6 card-hover">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-16 h-16 rounded-full bg-bp-medium flex items-center justify-center text-white text-2xl font-bold">C</div>
-                            <div>
-                                <h3 class="font-bold text-lg">Carlos Silva</h3>
-                                <p class="text-bp-gray text-sm">Moto — Placa ABC-1234</p>
+                <!-- CONFIGURAÇÕES -->
+                <section id="secao-configuracoes" class="secao-painel hidden">
+                    <h1 class="text-2xl md:text-3xl font-bold font-display text-bp-dark mb-2">Configurações</h1>
+                    <p class="text-bp-gray mb-8">Ajustes da sua conta e plataforma</p>
+                    <div class="bg-white rounded-2xl shadow p-6 space-y-6">
+                        <div>
+                            <h3 class="font-bold text-lg mb-4">Informações da Conta</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block mb-2 font-medium">Nome</label>
+                                    <input type="text" placeholder="Seu nome" class="w-full px-4 py-3 rounded-lg border border-bp-gray/30">
+                                </div>
+                                <div>
+                                    <label class="block mb-2 font-medium">E-mail</label>
+                                    <input type="email" placeholder="seu@email.com" class="w-full px-4 py-3 rounded-lg border border-bp-gray/30">
+                                </div>
                             </div>
                         </div>
-                        <div class="space-y-2 text-sm">
-                            <p><i class="fa-solid fa-phone mr-2 text-bp-gold"></i> (48) 99999-1234</p>
-                            <p><i class="fa-solid fa-box mr-2 text-bp-gold"></i> 8 entregas hoje</p>
-                            <p class="flex items-center gap-2 mt-2">
-                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
-                                <span class="font-medium text-green-600">Disponível</span>
-                            </p>
+                        <div class="border-t pt-6">
+                            <h3 class="font-bold text-lg mb-4">Sobre a Plataforma</h3>
+                            <p class="text-bp-gray mb-2">BP Moto Express — Versão 1.0</p>
+                            <p class="text-bp-gray">Plataforma 100% gratuita para gestão de entregas e rotas.</p>
                         </div>
+                        <button class="btn btn-primary">Salvar Alterações</button>
                     </div>
-                    <div class="bg-white rounded-xl shadow-soft p-6 card-hover">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-16 h-16 rounded-full bg-bp-medium flex items-center justify-center text-white text-2xl font-bold">B</div>
-                            <div>
-                                <h3 class="font-bold text-lg">Beatriz Costa</h3>
-                                <p class="text-bp-gray text-sm">Carro — Placa DEF-5678</p>
-                            </div>
-                        </div>
-                        <div class="space-y-2 text-sm">
-                            <p><i class="fa-solid fa-phone mr-2 text-bp-gold"></i> (48) 98888-5678</p>
-                            <p><i class="fa-solid fa-box mr-2 text-bp-gold"></i> 5 entregas hoje</p>
-                            <p class="flex items-center gap-2 mt-2">
-                                <span class="w-3 h-3 rounded-full bg-blue-500"></span>
-                                <span class="font-medium text-blue-600">Em rota</span>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-xl shadow-soft p-6 card-hover">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-16 h-16 rounded-full bg-gray-400 flex items-center justify-center text-white text-2xl font-bold">P</div>
-                            <div>
-                                <h3 class="font-bold text-lg">Pedro Souza</h3>
-                                <p class="text-bp-gray text-sm">Moto — Placa GHI-9012</p>
-                            </div>
-                        </div>
-                        <div class="space-y-2 text-sm">
-                            <p><i class="fa-solid fa-phone mr-2 text-bp-gold"></i> (48) 97777-9012</p>
-                            <p><i class="fa-solid fa-box mr-2 text-bp-gold"></i> 0 entregas hoje</p>
-                            <p class="flex items-center gap-2 mt-2">
-                                <span class="w-3 h-3 rounded-full bg-gray-500"></span>
-                                <span class="font-medium text-gray-500">Offline</span>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                </section>
+            </div>
+        </main>
+    </div>
 
-            <!-- PEDIDOS -->
-            <section id="secao-pedidos" class="secao-conteudo hidden p-6 space-y-6">
-                <h2 class="text-xl font-bold">Todos os Pedidos</h2>
-                <div class="bg-white rounded-xl shadow-soft p-4">
-                    <input type="text" placeholder="Buscar pedido, cliente ou endereço..." class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-bp-gold">
-                </div>
-                <div class="bg-white rounded-xl shadow-soft overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full min-w-[800px]">
-                            <thead class="bg-gray-50">
-                                <tr class="text-left text-bp-gray">
-                                    <th class="px-4 py-3 font-medium">Nº</th>
-                                    <th class="px-
+    <!-- JAVASCRIPT — TUDO FUNCIONA AQUI -->
+    <script>
+        // Funções de navegação
+        function abrirLogin() {
+            fecharModais();
+            document.getElementById('modal-login').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function abrirCadastro() {
+            fecharModais();
+            document.getElementById('modal-cadastro').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function fecharModais() {
+            document.getElementById('modal-login').classList.add('hidden');
+            document.getElementById('modal-cadastro').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function alternarMenuMobile() {
+            const menu = document.getElementById('menu-mobile');
+            menu.classList.toggle('hidden');
+        }
+
+        function alerta(mensagem) {
+            alert(mensagem);
+        }
+
+        function fazerLogin(event) {
+            event.preventDefault();
+            fecharModais();
+            entrarNoPainel();
+        }
+
+        function fazerCadastro(event) {
+            event.preventDefault();
+            fecharModais();
+            alert('Conta criada com sucesso! Bem-vindo à BP Moto Express! 🎉');
+            entrarNoPainel();
+        }
+
+        function entrarNoPainel() {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('painel-principal').classList.remove('hidden');
+            inicializarGraficos();
+        }
+
+        function sairDaConta() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                document.getElementById('painel-principal').classList.add('hidden');
+                document.getElementById('landing-page').classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function mostrarSecao(nomeSecao) {
+            // Esconde todas as seções
+            document.querySelectorAll('.secao-painel').forEach(s => s.classList.add('hidden'));
+            // Mostra a seção escolhida
+            document.getElementById(`secao-${nomeSecao}`).classList.remove('hidden');
+            // Atualiza botões ativos
+            document.querySelectorAll('.secao-btn').forEach(btn => {
+                if (btn.dataset.secao === nomeSecao) {
+                    btn.classList.add('bg-bp-gold/20', 'md:bg-bp-gold/20');
+                    btn.classList.add('text-bp-dark', 'md:text-white');
+                } else {
+                    btn.classList.remove('bg-bp-gold/20');
+                    btn.classList.remove('text-bp-dark');
+                }
+            });
+        }
+
+        function inicializarGraficos() {
+            const canvas1 = document.getElementById('grafico-entregas');
+            if (canvas1 && !canvas1.dataset.carregado) {
+                new Chart(canvas1, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+                        datasets: [{
+                            label: 'Entregas',
+                            data: [3, 5, 4, 6, 8, 2, 1],
+                            backgroundColor: '#1E2A78',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } }
+                    }
+                });
+                canvas1.dataset.carregado = 'sim';
+            }
+
+            const canvas2 = document.getElementById('grafico-status');
+            if (canvas2 && !canvas2.dataset.carregado) {
+                new Chart(canvas2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Entregues', 'Em Andamento', 'Pendentes'],
+                        datasets: [{
+                            data: [18, 4, 2],
+                            backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+                canvas2.dataset.carregado = 'sim';
+            }
+        }
+
+        // Fecha modais ao clicar fora
+        document.addEventListener('click', function(e) {
+            const login = document.getElementById('modal-login');
+            const cadastro = document.getElementById('modal-cadastro');
+            if (e.target === login || e.target === cadastro) {
+                fecharModais();
+            }
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(ancora => {
+            ancora.addEventListener('click', function(e) {
+                const alvo = document.querySelector(this.getAttribute('href'));
+                if (alvo) {
+                    e.preventDefault();
+                    alvo.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('menu-mobile').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
